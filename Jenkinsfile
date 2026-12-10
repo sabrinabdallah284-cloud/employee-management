@@ -88,16 +88,8 @@ pipeline {
                 )]) {
                     bat '''
                         @echo off
-                        echo %DOCKERHUB_PASS% | docker login -u %DOCKERHUB_USER% --password-stdin
+                        powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "$ErrorActionPreference = 'Stop'; $env:DOCKERHUB_PASS | docker login -u $env:DOCKERHUB_USER --password-stdin; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; docker tag emp_backend:latest ($env:DOCKERHUB_USER + '/emp_backend:latest'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; docker push ($env:DOCKERHUB_USER + '/emp_backend:latest'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; docker logout"
                         if errorlevel 1 exit /b 1
-
-                        docker tag emp_backend:latest %DOCKERHUB_USER%/emp_backend:latest
-                        if errorlevel 1 exit /b 1
-
-                        docker push %DOCKERHUB_USER%/emp_backend:latest
-                        if errorlevel 1 exit /b 1
-
-                        docker logout
                     '''
                 }
             }
@@ -112,16 +104,8 @@ pipeline {
                 )]) {
                     bat '''
                         @echo off
-                        echo %DOCKERHUB_PASS% | docker login -u %DOCKERHUB_USER% --password-stdin
+                        powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "$ErrorActionPreference = 'Stop'; $env:DOCKERHUB_PASS | docker login -u $env:DOCKERHUB_USER --password-stdin; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; docker tag emp_frontend:latest ($env:DOCKERHUB_USER + '/emp_frontend:latest'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; docker push ($env:DOCKERHUB_USER + '/emp_frontend:latest'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; docker logout"
                         if errorlevel 1 exit /b 1
-
-                        docker tag emp_frontend:latest %DOCKERHUB_USER%/emp_frontend:latest
-                        if errorlevel 1 exit /b 1
-
-                        docker push %DOCKERHUB_USER%/emp_frontend:latest
-                        if errorlevel 1 exit /b 1
-
-                        docker logout
                     '''
                 }
             }
