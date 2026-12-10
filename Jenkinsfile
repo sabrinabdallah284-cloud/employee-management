@@ -2,9 +2,12 @@
 pipeline {
     agent any
 
-    environment {
-        JAVA_HOME = 'C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot'
+    tools {
+        jdk 'JDK21'
+        maven 'Maven3'
+    }
 
+    environment {
         BACKEND_IMAGE = 'emp_backend'
         FRONTEND_IMAGE = 'emp_frontend'
 
@@ -26,11 +29,12 @@ pipeline {
             }
         }
 
-        stage('Verification Java') {
+        stage('Verification Java et Maven') {
             steps {
                 bat '''
                     echo JAVA_HOME=%JAVA_HOME%
-                    "%JAVA_HOME%\\bin\\java.exe" -version
+                    java -version
+                    mvn -version
                 '''
             }
         }
@@ -38,7 +42,7 @@ pipeline {
         stage('Tests unitaires - Spring Boot') {
             steps {
                 dir('emp_backend') {
-                    bat 'mvnw.cmd -B -Dtest=EmployeeControllerUnitTest test'
+                    bat 'mvn -B -Dtest=EmployeeControllerUnitTest test'
                 }
             }
         }
@@ -46,7 +50,7 @@ pipeline {
         stage('Tests integration - Spring Boot + H2') {
             steps {
                 dir('emp_backend') {
-                    bat 'mvnw.cmd -B -Dtest=EmployeeControllerIntegrationTest test'
+                    bat 'mvn -B -Dtest=EmployeeControllerIntegrationTest test'
                 }
             }
         }
@@ -54,7 +58,7 @@ pipeline {
         stage('Package Backend') {
             steps {
                 dir('emp_backend') {
-                    bat 'mvnw.cmd -B -DskipTests package'
+                    bat 'mvn -B -DskipTests package'
                 }
             }
         }
